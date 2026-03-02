@@ -1,8 +1,18 @@
 import React from 'react';
-import Home from '../pages/Home';
+import UserInfo from './UserInfo';
+import RestaurantCard from './RestaurantCard';
+import Button from './Button';
+import List from './List';
 
 function MainContent() {
-  return <Home />;
+  return (
+    <main>
+      <UserInfo />
+      <RestaurantCard />
+      <Button />
+      <List />
+    </main>
+  );
 }
 
 export default MainContent;
