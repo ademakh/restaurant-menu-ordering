@@ -5,11 +5,10 @@ function UserInfo() {
   const isLoggedIn = true;
 
   return (
-    <div>
-      <h2>User: {name}</h2>
-
+    <div className="user-info">
+      <h3>Welcome</h3>
       {isLoggedIn ? (
-        <p>Welcome</p>
+        <p4>User: {name}</p4>
       ) : (
         <p>Please come in</p>
       )}
