@@ -7,19 +7,32 @@ People who want to view a restaurant menu online and place orders conveniently.
 Problem the application solves:
 It is often difficult to quickly find a restaurant with the right menu, especially when time is limited.
 
-Minimum Viable Product (MVP) features:
-Home page with menu
-Header and Footer
-Functional “Add to order” buttons (optional for MVP)
 
-What is a Single Page Application (SPA)?
-A Single Page Application (SPA) is a website that uses only one HTML page. It changes content on the page without reloading the whole page. This makes the site faster and smoother.
+ Description
 
-How does SPA differ from traditional Multi-Page Applications (MPA)?
-In a Multi-Page Application (MPA), every page loads from the server. This can be slower. In SPA, only the parts that need to change are updated, so it is faster.
+Restaurant Menu Ordering is an interactive web application that allows users to explore different restaurants, view their ratings, filter by cuisine categories, and discover popular dishes. The app provides a clean and intuitive interface for restaurant browsing and management.
 
-What is the Virtual DOM?
-Virtual DOM is a copy of the real DOM in memory. React uses it to change the page efficiently. It helps update only what is needed on the page.
+Features
 
-Why does React use a component-based architecture?
-React uses components to build the page. Components are small blocks of code that can be reused. This makes it easier to write and manage code.
+- Category Filtering - Browse restaurants by categories:
+  - Family
+  - Korean cuisine
+  - Bar/Pub
+  - Oriental cuisine
+  - Karaoke restaurant
+  - Coffee shops
+
+- Restaurant Management
+  - View restaurant cards with images and ratings
+  - Add new restaurants with name, rating, and category
+  - Delete restaurants from the list
+  - Search restaurants by name
+
+- Popular Dishes Section
+  - Display trending dishes with images and prices
+  - Organized by restaurant
+
+- Interactive UI
+  - Real-time filtering and search
+  - Responsive design for mobile and desktop
+  - Visual feedback on user interactions
