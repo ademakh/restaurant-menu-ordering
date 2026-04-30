@@ -14,7 +14,7 @@ const themeSlice = createSlice({
     toggleTheme: (state) => {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
       localStorage.setItem('theme', state.theme);
-      // Применяем тему к DOM
+     
       document.documentElement.setAttribute('data-theme', state.theme);
     },
     setTheme: (state, action) => {

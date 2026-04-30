@@ -1,173 +1,328 @@
-/* App.css - стили для темы */
-
-/* Светлая тема (по умолчанию) */
+/* Светлая тема */
 :root {
-  --bg-color: #ffffff;
-  --text-color: #333333;
-  --header-bg: #f8f9fa;
-  --navbar-bg: #ffffff;
-  --footer-bg: #f8f9fa;
-  --card-bg: #ffffff;
-  --border-color: #e0e0e0;
-  --button-bg: #f0f0f0;
-  --button-hover: #e0e0e0;
-  --input-bg: #ffffff;
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --text: #222222;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e0e0e0;
+  --btn-bg: #f0f0f0;
+  --btn-hover: #e0e0e0;
+  --accent: #2c7a4d;
+  --accent-hover: #1e5a38;
+  --danger: #ff4757;
+  --warning-bg: #fff8e1;
+  --warning-border: #ffe082;
+  --success-bg: #f0faf5;
+  --success-border: #b2dfcc;
+  --tag-bg: #e8e8e8;
+  --tag-rating: #fff0db;
+  --navbar-active-bg: #1a1a1a;
+  --navbar-active-text: #ffffff;
+  --shadow: rgba(0,0,0,0.08);
 }
 
-/* Темная тема */
+/* Тёмная тема */
 [data-theme="dark"] {
-  --bg-color: #1a1a1a;
-  --text-color: #ffffff;
-  --header-bg: #2d2d2d;
-  --navbar-bg: #2d2d2d;
-  --footer-bg: #2d2d2d;
-  --card-bg: #2d2d2d;
-  --border-color: #404040;
-  --button-bg: #404040;
-  --button-hover: #505050;
-  --input-bg: #2d2d2d;
+  --bg: #111111;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #1e1e1e;
+  --bg-input: #2a2a2a;
+  --text: #f0f0f0;
+  --text-secondary: #aaaaaa;
+  --text-muted: #777777;
+  --border: #333333;
+  --btn-bg: #2a2a2a;
+  --btn-hover: #333333;
+  --accent: #3d9e66;
+  --accent-hover: #2c7a4d;
+  --danger: #ff4757;
+  --warning-bg: #2a2200;
+  --warning-border: #665500;
+  --success-bg: #0a1f14;
+  --success-border: #1a4d2e;
+  --tag-bg: #2a2a2a;
+  --tag-rating: #2a1f00;
+  --navbar-active-bg: #f0f0f0;
+  --navbar-active-text: #111111;
+  --shadow: rgba(0,0,0,0.4);
 }
 
-/* Глобальные стили */
 * {
+  margin: 0; padding: 0; box-sizing: border-box;
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 .app {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--bg);
+  color: var(--text);
   min-height: 100vh;
 }
 
 .main-content {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--bg);
+  color: var(--text);
   padding: 20px;
   min-height: calc(100vh - 200px);
 }
 
 .page {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 /* Header */
 header {
-  background-color: var(--header-bg);
-  color: var(--text-color);
-  padding: 20px;
+  background-color: var(--bg-secondary);
+  color: var(--text);
+  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border);
 }
 
 header h1 {
-  color: var(--text-color);
-  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 800;
 }
 
 /* Navbar */
 .navbar {
-  background-color: var(--navbar-bg);
-  color: var(--text-color);
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  gap: 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
 }
 
 .navbar a {
-  color: var(--text-color);
+  color: var(--text-secondary);
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
   transition: all 0.2s;
+  background: transparent;
 }
 
 .navbar a:hover {
-  background-color: var(--button-hover);
-  color: var(--text-color);
+  background-color: var(--btn-hover);
+  color: var(--text);
+}
+
+.navbar a.active {
+  background: var(--navbar-active-bg);
+  color: var(--navbar-active-text);
 }
 
 /* Footer */
 footer {
-  background-color: var(--footer-bg);
-  color: var(--text-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
   padding: 20px;
   text-align: center;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--border);
 }
 
-/* Карточки ресторанов */
+/* Карточки */
+.restaurant-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
 .restaurant-card-wrapper {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
-  transition: all 0.3s ease;
+  transition: all 0.2s;
 }
 
-.restaurant-card-wrapper:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
+.restaurant-info h3 { color: var(--text); }
+.restaurant-info .rating { color: var(--text-secondary); }
+.restaurant-info .category { color: var(--text-muted); }
 
 /* Кнопки */
 button {
-  background-color: var(--button-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 16px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s;
 }
 
 button:hover {
-  background-color: var(--button-hover);
-  transform: translateY(-1px);
+  background-color: var(--btn-hover);
+}
+
+.delete-button {
+  background-color: var(--danger) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.delete-button:hover {
+  opacity: 0.85;
 }
 
 /* Инпуты */
 input, textarea, select {
-  background-color: var(--input-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
 }
 
 input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: #2c7a4d;
+  border-color: var(--accent);
 }
 
-/* Ссылки */
-a {
-  color: var(--text-color);
-  text-decoration: none;
-  transition: color 0.2s;
+select option {
+  background-color: var(--bg-card);
+  color: var(--text);
 }
 
-a:hover {
-  color: #2c7a4d;
+/* Поиск */
+.search-input {
+  width: 100%;
+  margin: 20px 0;
+  font-size: 15px;
 }
 
-/* Кнопка переключения темы */
+/* Категории */
+.search-section h2 { color: var(--text); margin-bottom: 12px; }
+
+.categories-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+}
+
+.categories-list li {
+  background-color: var(--btn-bg);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.categories-list li:hover {
+  background-color: var(--btn-hover);
+  color: var(--text);
+}
+
+.categories-list li.active {
+  background-color: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Форма добавления ресторана */
+.add-restaurant-section {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.add-restaurant-section h2 { color: var(--text); margin-bottom: 16px; }
+
+.add-restaurant-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-restaurant-form input,
+.add-restaurant-form select {
+  flex: 1;
+  min-width: 180px;
+}
+
+.add-restaurant-form button {
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.add-restaurant-form button:hover {
+  background-color: var(--accent-hover);
+}
+
+.category-select {
+  background-color: var(--bg-input);
+  color: var(--text);
+}
+
+
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+
+.dish-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dish-info h4 { color: var(--text); }
+.dish-price { color: var(--accent); font-weight: bold; }
+
+.cart-item, .order-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
 .theme-toggle {
-  background-color: var(--button-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 8px 16px;
   cursor: pointer;
@@ -176,35 +331,24 @@ a:hover {
   gap: 8px;
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.3s ease;
 }
 
 .theme-toggle:hover {
-  background-color: var(--button-hover);
-  transform: scale(1.05);
+  background-color: var(--btn-hover);
 }
 
-/* Сетка ресторанов */
-.restaurants-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  padding: 20px 0;
+.card-block {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
 }
 
-/* Поиск */
-.search-input {
-  width: 100%;
-  padding: 12px;
-  margin: 20px 0;
-  font-size: 16px;
-}
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--accent); }
+.text-danger { color: var(--danger); }
 
-/* Корзина и заказы */
-.cart-item, .order-item {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 12px;
+@media (max-width: 768px) {
+  .restaurants-grid { grid-template-columns: 1fr; }
+  .add-restaurant-form { flex-direction: column; }
 }

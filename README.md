@@ -14,13 +14,23 @@ Restaurant Menu Ordering is an interactive web application that allows users to 
 
 Features
 
-- Category Filtering - Browse restaurants by categories:
-  - Family
-  - Korean cuisine
-  - Bar/Pub
-  - Oriental cuisine
-  - Karaoke restaurant
-  - Coffee shops
+- Authentication (admin / user roles)
+- Restaurant listing with search & category filter
+- Dish management (admin only: add, edit, delete)
+- Favorites per user
+- Cart per user
+- Order history per user
+- Dark / Light theme
+- Data persists after page reload
+
+Test Accounts
+
+| Login | Password | Role |
+|-------|----------|------|
+| admin | admin123 | Administrator |
+| user1 | 1234 | User |
+
+> New users can register themselves
 
 - Restaurant Management
   - View restaurant cards with images and ratings
@@ -28,11 +38,21 @@ Features
   - Delete restaurants from the list
   - Search restaurants by name
 
-- Popular Dishes Section
-  - Display trending dishes with images and prices
-  - Organized by restaurant
-
 - Interactive UI
   - Real-time filtering and search
   - Responsive design for mobile and desktop
   - Visual feedback on user interactions
+
+The repository
+https://github.com/ademakh/restaurant-menu-ordering.git
+
+API
+
+Base URL: `https://69f2f467b15130b9735360b6.mockapi.io/restaurants`
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /restaurants | Get all restaurants |
+| POST | /restaurants | Create restaurant |
+| PUT | /restaurants/:id | Update restaurant |
+| DELETE | /restaurants/:id | Delete restaurant |
