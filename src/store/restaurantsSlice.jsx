@@ -1,7 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import restaurantService from '../services/restaurantService';
 
-// Async thunks
 export const fetchRestaurants = createAsyncThunk(
   'restaurants/fetchAll',
   async (_, { rejectWithValue }) => {
@@ -55,7 +54,6 @@ const restaurantsSlice = createSlice({
     error: null,
   },
   reducers: {
-    // локальные операции с блюдами (не требуют отдельного API)
     addDish: (state, action) => {
       const { restaurantId, dish } = action.payload;
       const restaurant = state.list.find(r => r.id === restaurantId);
@@ -76,7 +74,6 @@ const restaurantsSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // fetchRestaurants
     builder
       .addCase(fetchRestaurants.pending, (state) => {
         state.loading = true;

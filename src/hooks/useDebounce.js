@@ -8,7 +8,7 @@ function useDebounce(value, delay = 400) {
       setDebouncedValue(value);
     }, delay);
 
-    return () => clearTimeout(timer); // cleanup — отменяем таймер
+    return () => clearTimeout(timer); 
   }, [value, delay]);
 
   return debouncedValue;

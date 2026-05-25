@@ -24,13 +24,10 @@ function RestaurantsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
 
-  // custom hook — загрузка данных с API
   useFetch(() => dispatch(fetchRestaurants()).unwrap());
 
-  // custom hook — debounce поиска
   const debouncedSearch = useDebounce(searchTerm, 400);
 
-  // useMemo для фильтрации
   const filteredRestaurants = useMemo(() => {
     return restaurants.filter(r =>
       (selectedCategory === "All" || r.category === selectedCategory) &&

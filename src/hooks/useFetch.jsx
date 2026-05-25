@@ -20,7 +20,7 @@ function useFetch(fetchFn) {
 
   useEffect(() => {
     execute();
-    return () => {}; // cleanup
+    return () => {}; 
   }, [execute]);
 
   return { data, loading, error, refetch: execute };
